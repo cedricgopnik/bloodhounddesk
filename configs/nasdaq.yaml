@@ -1,0 +1,54 @@
+version: "10.3.2-fo-production"
+name: "nasdaq"
+
+backtest:
+  initial_capital: 1000000.0
+  lag_days: 1
+  warmup_days: 252
+  risk_free_rate: 0.04
+
+features:
+  base_symbol: "QQQ"
+  rsi_period_weeks: 14
+  sma_weeks: 50
+  volatility_lookback_days: 20
+  volatility_ffill_limit_days: 5
+  rsi_neutral_fill: 50.0
+  bear_buffer: 0.98
+
+strategy:
+  name: "nasdaq_v2"
+  params:
+    discount_level1: 8.0
+    discount_level2: 12.0
+    discount_level3: 16.0
+    discount_level4: 22.0
+    rsi_weekly_max_for_3x: 38.0
+    rsi_weekly_exit: 78.0
+    use_hysteresis: true
+    hysteresis_pct: 1.5
+    use_cash_on_bear: true
+
+  position_sizing:
+    target_volatility: 0.18
+    min_volatility_floor: 0.08
+
+execution:
+  slippage_bps: 2.0
+  commission_bps: 1.0
+  min_commission_usd: 1.0
+
+risk_limits:
+  max_leverage: 3.0
+  max_drawdown: -0.35
+  stop_loss_hard_pct: 0.27
+  max_daily_turnover: 0.20
+  leverage_mapping:
+    QQQ: 1.0
+    QLD: 2.0
+    TQQQ: 3.0
+  max_weight_per_symbol:
+    QQQ: 1.0
+    QLD: 1.0
+    TQQQ: 1.0
+  blackout_periods: []
